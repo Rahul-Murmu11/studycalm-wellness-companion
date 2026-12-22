@@ -1,0 +1,34 @@
+{
+  "name": "student-wellness-companion",
+  "version": "1.0.0",
+  "description": "StudyCalm — Private, AI-assisted student wellness and exam-stress companion built for Vercel and MongoDB Atlas.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "audit": "npm audit --audit-level=high"
+  },
+  "keywords": [
+    "student-wellness",
+    "mental-health",
+    "exam-stress",
+    "express",
+    "mongodb",
+    "vercel",
+    "ai-capstone"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.13.6"
+  }
+}

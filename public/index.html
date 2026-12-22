@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyCalm — Student Wellness &amp; Exam-Stress Companion</title>
+  <meta
+    name="description"
+    content="A private, calming mood journal and AI-powered exam-stress wellness companion for college students."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Auth View -->
+  <div id="auth-view" class="auth-shell">
+    <header class="auth-topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c4.5 2.5 7 6.8 7 11a7 7 0 1 1-14 0c0-4.2 2.5-8.5 7-11Z"></path>
+            <path d="M12 21v-8"></path>
+            <path d="M12 13c1.6-1.4 3.1-2 4.5-2"></path>
+          </svg>
+        </span>
+        <span class="brand-name">StudyCalm</span>
+      </div>
+      <button type="button" class="btn btn-support js-open-support">
+        <span class="support-dot" aria-hidden="true"></span>
+        Need Support?
+      </button>
+    </header>
+
+    <main class="auth-grid">
+      <section class="auth-intro">
+        <p class="eyebrow">Private Student Wellness Space</p>
+        <h1 class="auth-title">Breathe through exam season with clarity and calm.</h1>
+        <p class="auth-subtitle">
+          Track daily stress, spot burnout patterns early, and receive realistic,
+          non-clinical study-break routines built around your own journal check-ins.
+        </p>
+
+        <ul class="auth-features">
+          <li>
+            <span class="feature-icon" aria-hidden="true">01</span>
+            <div>
+              <strong>Strictly Private Journal</strong>
+              <p>Your entries are isolated to your account behind signed JWT authentication.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true">02</span>
+            <div>
+              <strong>AI Stress-Pattern Insights</strong>
+              <p>Uncover recurring triggers across subjects, study hours, and stress trends.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feature-icon" aria-hidden="true">03</span>
+            <div>
+              <strong>Built-In Safety Net</strong>
+              <p>Deterministic distress checks immediately surface free, verified helplines.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="auth-card" aria-label="Account authentication">
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button
+            type="button"
+            id="tab-login"
+            class="auth-tab active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="auth-form"
+          >
+            Log in
+          </button>
+          <button
+            type="button"
+            id="tab-register"
+            class="auth-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="auth-form"
+          >
+            Create account
+          </button>
+        </div>
+
+        <div id="auth-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+        <form id="auth-form" novalidate>
+          <div id="name-field-group" class="field hidden">
+            <label for="auth-name">Full name</label>
+            <input
+              type="text"
+              id="auth-name"
+              name="name"
+              autocomplete="name"
+              placeholder="e.g. Ananya Sharma"
+              maxlength="80"
+            />
+          </div>
+
+          <div class="field">
+            <label for="auth-email">Email address</label>
+            <input
+              type="email"
+              id="auth-email"
+              name="email"
+              autocomplete="email"
+              placeholder="you@college.edu"
+              required
+              maxlength="120"
+            />
+          </div>
+
+          <div class="field">
+            <label for="auth-password">Password</label>
+            <input
+              type="password"
+              id="auth-password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="At least 8 characters"
+              required
+              minlength="8"
+              maxlength="128"
+            />
+            <span id="password-hint" class="field-hint hidden">
+              Use at least 8 characters. Passwords are hashed with bcrypt.
+            </span>
+          </div>
+
+          <button type="submit" id="auth-submit" class="btn btn-primary btn-full">
+            Log in to StudyCalm
+          </button>
+        </form>
+
+        <p class="auth-disclaimer">
+          StudyCalm is a non-clinical wellness companion for study habits and stress
+          reflection—not a substitute for professional mental health care.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashboard-view" class="dashboard-shell hidden">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c4.5 2.5 7 6.8 7 11a7 7 0 1 1-14 0c0-4.2 2.5-8.5 7-11Z"></path>
+              <path d="M12 21v-8"></path>
+              <path d="M12 13c1.6-1.4 3.1-2 4.5-2"></path>
+            </svg>
+          </span>
+          <div>
+            <span class="brand-name">StudyCalm</span>
+            <p class="header-greeting">
+              Welcome back, <span id="user-name">Student</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-support js-open-support">
+            <span class="support-dot" aria-hidden="true"></span>
+            Need Support?
+          </button>
+          <button type="button" id="logout-btn" class="btn btn-ghost">
+            Log out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <!-- Persistent Safety Banner (shown when distressFlag entries exist) -->
+      <section
+        id="safety-banner"
+        class="safety-banner hidden"
+        role="region"
+        aria-label="Wellness support resources"
+      >
+        <div class="safety-banner-copy">
+          <h2>You do not have to carry this alone.</h2>
+          <p id="safety-banner-text">
+            One or more of your check-ins suggest you may be under heavy distress.
+            Free, confidential support is available 24/7 — including Tele-MANAS (14416, India)
+            and 988 (US/Canada).
+          </p>
+        </div>
+        <button type="button" class="btn btn-support-strong js-open-support">
+          View Verified Helplines
+        </button>
+      </section>
+
+      <!-- Global Toast / Status Banner -->
+      <div id="dashboard-toast" class="alert hidden" role="status" aria-live="polite"></div>
+
+      <!-- KPI Summary Strip -->
+      <section class="kpi-grid" aria-label="Wellness summary">
+        <article class="kpi-card">
+          <span class="kpi-label">Check-ins</span>
+          <strong id="kpi-entries" class="kpi-value">0</strong>
+          <span id="kpi-range-note" class="kpi-note">Last 30 days</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Average stress</span>
+          <strong id="kpi-stress" class="kpi-value">—</strong>
+          <span class="kpi-note">Scale 1 (calm) – 5 (high)</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Study hours</span>
+          <strong id="kpi-hours" class="kpi-value">0h</strong>
+          <span id="kpi-avg-hours" class="kpi-note">Avg 0.0h per check-in</span>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Peak stress tag</span>
+          <strong id="kpi-tag" class="kpi-value kpi-value-tag">—</strong>
+          <span id="kpi-tag-note" class="kpi-note">Add tags to spot triggers</span>
+        </article>
+      </section>
+
+      <!-- Upper Workspace: Check-in Form + Charts -->
+      <div class="workspace-grid">
+        <!-- Mood Check-in Form -->
+        <section class="card checkin-card" aria-labelledby="checkin-heading">
+          <div class="card-header">
+            <div>
+              <h2 id="checkin-heading" class="card-title">Daily Mood Check-in</h2>
+              <p class="card-subtitle">Take a quiet minute to check in with yourself.</p>
+            </div>
+          </div>
+
+          <div id="checkin-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+          <form id="journal-form" novalidate>
+            <fieldset class="field fieldset-reset">
+              <legend class="field-label">How are you feeling?</legend>
+              <div id="mood-chips" class="mood-chips" role="group" aria-label="Select your mood">
+                <button type="button" class="mood-chip" data-mood="Great" aria-pressed="false">Great</button>
+                <button type="button" class="mood-chip" data-mood="Okay" aria-pressed="false">Okay</button>
+                <button type="button" class="mood-chip active" data-mood="Stressed" aria-pressed="true">Stressed</button>
+                <button type="button" class="mood-chip" data-mood="Overwhelmed" aria-pressed="false">Overwhelmed</button>
+                <button type="button" class="mood-chip" data-mood="Exhausted" aria-pressed="false">Exhausted</button>
+                <button type="button" class="mood-chip" data-mood="Low" aria-pressed="false">Low</button>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="stress-level">Stress level</label>
+                <span id="stress-badge" class="stress-badge stress-3">3 / 5 — Moderate</span>
+              </div>
+              <input
+                type="range"
+                id="stress-level"
+                name="stressLevel"
+                min="1"
+                max="5"
+                step="1"
+                value="3"
+              />
+              <div class="range-scale" aria-hidden="true">
+                <span>1 Calm</span>
+                <span>3 Moderate</span>
+                <span>5 High</span>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="study-hours">Study hours today</label>
+                <input
+                  type="number"
+                  id="study-hours"
+                  name="studyHours"
+                  min="0"
+                  max="24"
+                  step="0.5"
+                  value="4"
+                  placeholder="e.g. 4.5"
+                />
+              </div>
+
+              <div class="field">
+                <label for="entry-tags">Tags (comma-separated)</label>
+                <input
+                  type="text"
+                  id="entry-tags"
+                  name="tags"
+                  placeholder="midterms, calculus, sleep"
+                  maxlength="200"
+                />
+              </div>
+            </div>
+
+            <div class="quick-tags" aria-label="Quick tags">
+              <span class="quick-tags-label">Quick add:</span>
+              <button type="button" class="quick-tag" data-tag="midterms">+ midterms</button>
+              <button type="button" class="quick-tag" data-tag="finals">+ finals</button>
+              <button type="button" class="quick-tag" data-tag="assignments">+ assignments</button>
+              <button type="button" class="quick-tag" data-tag="sleep">+ sleep</button>
+              <button type="button" class="quick-tag" data-tag="deadline">+ deadline</button>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="entry-content">Reflection</label>
+                <span id="char-count" class="char-count">0 / 2000</span>
+              </div>
+              <textarea
+                id="entry-content"
+                name="content"
+                rows="4"
+                maxlength="2000"
+                required
+                placeholder="What is weighing on you right now, or what helped you stay steady today?"
+              ></textarea>
+            </div>
+
+            <button type="submit" id="journal-submit" class="btn btn-primary btn-full">
+              Save Check-in
+            </button>
+          </form>
+        </section>
+
+        <!-- Charts & Trends Card -->
+        <section class="card charts-card" aria-labelledby="charts-heading">
+          <div class="card-header">
+            <div>
+              <h2 id="charts-heading" class="card-title">Stress Trends &amp; Mood Balance</h2>
+              <p class="card-subtitle">Interactive view of your private check-in history.</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Trend time range">
+              <button type="button" class="seg-btn" data-days="7">7d</button>
+              <button type="button" class="seg-btn" data-days="14">14d</button>
+              <button type="button" class="seg-btn active" data-days="30">30d</button>
+              <button type="button" class="seg-btn" data-days="all">All</button>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <div class="chart-head">
+              <h3>Average Stress Over Time</h3>
+              <span class="chart-legend">1 = Calm &middot; 5 = High</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="stress-chart" aria-label="Line chart showing daily average stress levels" role="img"></canvas>
+              <div id="chart-tooltip" class="chart-tooltip hidden" role="tooltip"></div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <div class="chart-head">
+              <h3>Mood Distribution</h3>
+              <span class="chart-legend">Check-in count</span>
+            </div>
+            <div class="canvas-wrap canvas-wrap-compact">
+              <canvas id="mood-chart" aria-label="Bar chart showing mood distribution counts" role="img"></canvas>
+            </div>
+          </div>
+
+          <div class="peak-tags-section">
+            <h3>Stress-Correlated Tags</h3>
+            <div id="peak-tags-list" class="peak-tags-list">
+              <p class="muted-text">Log tagged entries to highlight recurring triggers.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- AI Insights Section -->
+      <section class="card ai-card" aria-labelledby="ai-heading">
+        <div class="card-header ai-header">
+          <div>
+            <div class="title-row">
+              <h2 id="ai-heading" class="card-title">AI Stress-Pattern Analysis</h2>
+              <span id="ai-source-badge" class="source-badge hidden"></span>
+            </div>
+            <p class="card-subtitle">
+              Reviews your last 10 check-ins (without sending your name or email) to suggest realistic coping routines.
+            </p>
+          </div>
+          <button type="button" id="analyze-btn" class="btn btn-primary">
+            Analyze My Stress Patterns
+          </button>
+        </div>
+
+        <div id="ai-alert" class="alert hidden" role="alert" aria-live="polite"></div>
+
+        <div id="ai-empty" class="ai-empty">
+          <p>
+            Ready when you are. Click <strong>Analyze My Stress Patterns</strong> to get personalized study-break routines and trigger insights.
+          </p>
+        </div>
+
+        <div id="ai-loading" class="ai-loading hidden" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Reflecting on your recent check-ins...</span>
+        </div>
+
+        <div id="ai-results" class="ai-results hidden">
+          <div class="ai-columns">
+            <div class="ai-box">
+              <h3>Observed Patterns</h3>
+              <ul id="ai-patterns-list" class="ai-list"></ul>
+            </div>
+            <div class="ai-box ai-box-routines">
+              <h3>Recommended Study-Break Routines</h3>
+              <ul id="ai-routines-list" class="ai-list"></ul>
+            </div>
+          </div>
+          <p id="ai-disclaimer" class="ai-disclaimer"></p>
+        </div>
+      </section>
+
+      <!-- Journal History Section -->
+      <section class="card history-card" aria-labelledby="history-heading">
+        <div class="card-header history-header">
+          <div>
+            <h2 id="history-heading" class="card-title">Journal History</h2>
+            <p class="card-subtitle">Filter your private entries by time window or mood.</p>
+          </div>
+
+          <div class="filters">
+            <label class="sr-only" for="filter-days">Filter by time window</label>
+            <select id="filter-days" class="select-control">
+              <option value="all">All time</option>
+              <option value="7">Last 7 days</option>
+              <option value="14">Last 14 days</option>
+              <option value="30">Last 30 days</option>
+            </select>
+
+            <label class="sr-only" for="filter-mood">Filter by mood</label>
+            <select id="filter-mood" class="select-control">
+              <option value="all">All moods</option>
+              <option value="Great">Great</option>
+              <option value="Okay">Okay</option>
+              <option value="Stressed">Stressed</option>
+              <option value="Overwhelmed">Overwhelmed</option>
+              <option value="Exhausted">Exhausted</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="journal-list" class="journal-list" aria-live="polite"></div>
+
+        <div id="journal-empty" class="empty-state hidden">
+          <p class="empty-title">No journal entries found</p>
+          <p class="empty-copy">
+            Save your first check-in above or adjust the filters to see earlier reflections.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        StudyCalm — Student Wellness &amp; Exam-Stress Companion. Non-clinical wellness tool; not medical advice or therapy.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Verified Helplines Modal -->
+  <div id="support-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="support-modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow eyebrow-support">Free &amp; Confidential Support</p>
+          <h2 id="support-modal-title">Verified Helplines &amp; Campus Care</h2>
+        </div>
+        <button type="button" class="icon-close js-close-support" aria-label="Close support dialog">&times;</button>
+      </div>
+      <p id="support-modal-intro" class="modal-intro">
+        Reaching out is a sign of strength. These verified services are available if exam pressure or distress feels like too much to handle alone.
+      </p>
+      <div id="helplines-list" class="helplines-list"></div>
+      <p id="emergency-note" class="emergency-note"></p>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-panel modal-panel-sm">
+      <h2 id="delete-modal-title">Delete this check-in?</h2>
+      <p class="modal-intro">
+        This will permanently remove the journal entry from your account. This action cannot be undone.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-delete-btn" class="btn btn-ghost">Cancel</button>
+        <button type="button" id="confirm-delete-btn" class="btn btn-danger">Delete Entry</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>
